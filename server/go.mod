@@ -6,7 +6,7 @@ require (
 	firebase.google.com/go/v4 v4.20.0
 	github.com/ThreeDotsLabs/watermill v1.5.3
 	github.com/go-pdf/fpdf v0.9.0
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/schema v1.4.1
 	github.com/gorilla/websocket v1.5.3
