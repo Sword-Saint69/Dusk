@@ -10,6 +10,9 @@ permissions:
   contents: read
   packages: write
 
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   publish:
     name: Build & Push to GHCR
