@@ -18,7 +18,7 @@ const ROW = "flex h-10 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-m
 export function useProfileTabs(): Array<{ value: ProfileTab; hue: Hue; icon: ReactNode; label: string }> {
   const { workspaceId, role } = useWorkspace();
   const isInstanceAdmin = !!useInstance().data?.isAdmin;
-  const canImport = !!workspaceId && (role === "holder" || role === "admin" || isInstanceAdmin);
+  const canImport = role === "holder" || role === "admin" || isInstanceAdmin;
   const t = useT();
   return [
     { value: "info", hue: "violet", icon: <IconUser size={17} />, label: t.profilePage.info },
