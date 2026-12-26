@@ -8,6 +8,7 @@ import { useWorkspace } from "@/lib/workspace/WorkspaceContext";
 import { useToast } from "@/lib/toast/ToastProvider";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
+import { Alert } from "@/components/ui/feedback";
 import { Field, Input } from "@/components/ui/form";
 import { tr } from "@/lib/i18n";
 
@@ -41,16 +42,21 @@ function Form({ onClose }: { onClose: () => void }) {
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (name.trim()) create.mutate();
+        if (workspaceId && name.trim()) create.mutate();
       }}
       className="flex flex-col gap-4"
     >
+      {!workspaceId && (
+        <Alert tone="info">
+          Select or create a workspace first before creating a project.
+        </Alert>
+      )}
       <Field label={tr().createProject.name} required>
         {(p) => <Input {...p} autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={tr().system.words.namePh} maxLength={120} />}
       </Field>
       <div className="flex justify-end gap-2">
         <Button onClick={onClose}>{tr().common.cancel}</Button>
-        <Button type="submit" variant="primary" loading={create.isPending} disabled={!name.trim()}>
+        <Button type="submit" variant="primary" loading={create.isPending} disabled={!workspaceId || !name.trim()}>
           {tr().createProject.title}
         </Button>
       </div>
