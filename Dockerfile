@@ -20,13 +20,13 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -buildvcs=false \
  && cp "$GOOSE_BIN" /out/goose
 
 # ---- web
-FROM node:20-alpine AS web-deps
+FROM node:26-alpine AS web-deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 
-FROM node:20-alpine AS web
+FROM node:26-alpine AS web
 WORKDIR /app
 COPY --from=web-deps /app/node_modules ./node_modules
 COPY web/ .
@@ -34,7 +34,7 @@ ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production
 RUN rm -f .env .env.production .env.local && npm run build
 
 # ---- runtime
-FROM node:20-alpine
+FROM node:26-alpine
 # PDFs are set in Times New Roman from /data/fonts (PDF_FONT_DIR); Liberation Serif, which has the
 # same metrics, stands in when those files are not there.
 RUN apk add --no-cache nginx tzdata openssl font-liberation font-droid-nonlatin
