@@ -8,21 +8,24 @@ import { hueVars, type Hue } from "@/lib/domain/hue";
 import { useInstance } from "@/lib/hooks/instance";
 import { useT } from "@/lib/i18n";
 import { useWorkspace } from "@/lib/workspace/WorkspaceContext";
-import { IconBell, IconBulb, IconChevronRight, IconLock, IconLogout, IconSettings, IconSnowflake, IconUser, IconWallet } from "@/components/icons";
+import { IconBell, IconBulb, IconChevronRight, IconLock, IconLogout, IconSettings, IconSnowflake, IconUpload, IconUser, IconWallet } from "@/components/icons";
 
-export type ProfileTab = "info" | "pay" | "notifications" | "festive" | "whats-new";
+export type ProfileTab = "info" | "pay" | "notifications" | "festive" | "import" | "whats-new";
 
 const ROW = "flex h-10 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md px-2.5 text-left text-[14px] max-md:h-11";
 
 /** The signed-in person's own pages. Workspace settings are in the sidebar, never here. */
 export function useProfileTabs(): Array<{ value: ProfileTab; hue: Hue; icon: ReactNode; label: string }> {
-  const { workspaceId } = useWorkspace();
+  const { workspaceId, role } = useWorkspace();
+  const isInstanceAdmin = !!useInstance().data?.isAdmin;
+  const canImport = !!workspaceId && (role === "holder" || role === "admin" || isInstanceAdmin);
   const t = useT();
   return [
     { value: "info", hue: "violet", icon: <IconUser size={17} />, label: t.profilePage.info },
     ...(workspaceId ? [{ value: "pay", hue: "green", icon: <IconWallet size={17} />, label: t.profilePage.pay } as const] : []),
     { value: "notifications", hue: "rose", icon: <IconBell size={17} />, label: t.settingsNav.items.notifications },
     { value: "festive", hue: "cyan", icon: <IconSnowflake size={17} />, label: t.festive.settings },
+    ...(canImport ? [{ value: "import", hue: "blue", icon: <IconUpload size={17} />, label: "Import project" } as const] : []),
     { value: "whats-new", hue: "amber", icon: <IconBulb size={17} />, label: t.userMenu.whatsNew },
   ];
 }

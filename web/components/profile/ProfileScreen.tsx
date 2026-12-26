@@ -30,6 +30,7 @@ import { Badge, EmptyState, ErrorState, Skeleton } from "@/components/ui/feedbac
 import { PasswordSection } from "./PasswordSection";
 import { ProfileForm } from "./ProfileForm";
 import { NotificationSettings } from "./NotificationSettings";
+import { ImportProjectSection } from "./ImportProjectSection";
 import { AccountActions, ProfileMenu, useProfileTabs, type ProfileTab } from "./ProfileMenu";
 
 type Profile = Omit<MemberProfileResponse, "role"> & { role?: MemberProfileResponse["role"] | null };
@@ -95,7 +96,15 @@ function OwnTab({ tab, p }: { tab: ProfileTab; p: Profile }) {
   return (
     <section aria-labelledby="profile-tab">
       <h2 id="profile-tab" className="flex min-h-[52px] items-center text-[17px] font-bold tracking-[-0.015em]">{label}</h2>
-      {tab === "notifications" ? <NotificationSettings /> : tab === "festive" ? <FestiveSection /> : <WhatsNewSection />}
+      {tab === "notifications" ? (
+        <NotificationSettings />
+      ) : tab === "festive" ? (
+        <FestiveSection />
+      ) : tab === "import" ? (
+        <ImportProjectSection />
+      ) : (
+        <WhatsNewSection />
+      )}
     </section>
   );
 }
