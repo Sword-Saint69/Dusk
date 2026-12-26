@@ -148,6 +148,11 @@ const messages: Modules["settings"] = {
     "webhooks": "Webhook",
     "ai": "AI 与 API 密钥",
     "audit": "审计日志",
+    "modules": "Modules & navigation",
+    "holidays": "Holidays & workweek",
+    "git-sync": "GitHub / GitLab sync",
+    "backups": "Backups & data retention",
+    "appearance": "Appearance & shortcuts",
     "whatsNew": "新功能",
   },
 };

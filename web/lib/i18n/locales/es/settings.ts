@@ -148,6 +148,11 @@ const messages: Modules["settings"] = {
     "webhooks": "Webhooks",
     "ai": "IA y claves API",
     "audit": "Registro de cambios",
+    "modules": "Modules & navigation",
+    "holidays": "Holidays & workweek",
+    "git-sync": "GitHub / GitLab sync",
+    "backups": "Backups & data retention",
+    "appearance": "Appearance & shortcuts",
     "whatsNew": "Novedades",
   },
 };

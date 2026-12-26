@@ -11,7 +11,7 @@ import (
 )
 
 // Default is the locale used when a user has none set or an unknown one.
-const Default = "vi"
+const Default = "en"
 
 // Languages lists the supported locales. The Vietnamese text in the code is the message ID;
 // every other language has a file in locales/.

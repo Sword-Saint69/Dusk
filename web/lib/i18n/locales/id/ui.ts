@@ -87,7 +87,7 @@ const messages: Modules["ui"] = {
       members: "Anggota", invites: "Undangan", roles: "Peran & izin",
       workspace: "Umum", resources: "Sumber daya", labels: "Label",
       attendance: "Absensi", shifts: "Shift kerja", kpi: "KPI",
-      notifications: "Notifikasi", integrations: "Integrasi", webhooks: "Webhook", ai: "AI & API key", audit: "Log perubahan", festive: "Efek & musik", "whats-new": "Yang baru",
+      notifications: "Notifikasi", integrations: "Integrasi", webhooks: "Webhook", ai: "AI & API key", audit: "Log perubahan", festive: "Efek & musik", modules: "Modules & navigation", holidays: "Holidays & workweek", "git-sync": "Git sync", backups: "Backups & retention", appearance: "Appearance & shortcuts", "whats-new": "Yang baru",
     },
   },
   sidebarExtra: {

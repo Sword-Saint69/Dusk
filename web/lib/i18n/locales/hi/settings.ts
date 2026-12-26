@@ -148,6 +148,11 @@ const messages: Modules["settings"] = {
     webhooks: "वेबहुक",
     ai: "AI और API key",
     audit: "गतिविधि लॉग",
+    "modules": "Modules & navigation",
+    "holidays": "Holidays & workweek",
+    "git-sync": "GitHub / GitLab sync",
+    "backups": "Backups & data retention",
+    "appearance": "Appearance & shortcuts",
     whatsNew: "नया क्या है",
   },
 };

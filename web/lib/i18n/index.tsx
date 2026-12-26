@@ -22,13 +22,13 @@ const LocaleContext = createContext<LocaleContextValue | undefined>(undefined);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const { user, setUser } = useAuth();
-  const [lang, setLangState] = useState<Lang>("vi");
+  const [lang, setLangState] = useState<Lang>("en");
   const adoptedFromServer = useRef(false);
   // Keep non-React formatters in step with the language being rendered.
   setCurrentLang(lang);
 
   // Switches once the language's messages are there; the last request wins.
-  const wanted = useRef<Lang>("vi");
+  const wanted = useRef<Lang>("en");
   const show = useCallback((next: Lang) => {
     wanted.current = next;
     loadDict(next).then(
@@ -47,10 +47,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore */
     }
-    // English browsers are common in Vietnam, so those keep the default until someone chooses.
     const browser = parseLang(navigator.language);
-    const first = parseLang(stored) ?? (browser === "en" ? undefined : browser);
-    if (first) show(first);
+    const first = parseLang(stored) ?? browser;
+    if (first && first !== "en") show(first);
   }, [show]);
 
   // Reflect on <html lang> for accessibility.
@@ -76,7 +75,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!user?.locale || adoptedFromServer.current) return;
     adoptedFromServer.current = true;
-    const serverLang = parseLang(user.locale) ?? "vi";
+    const serverLang = parseLang(user.locale) ?? "en";
     show(serverLang);
     try {
       localStorage.setItem(STORAGE_KEY, serverLang);

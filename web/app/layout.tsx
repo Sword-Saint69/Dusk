@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Dusk",
-  description: "Lựa chọn thay thế Jira mã nguồn mở cho team nhỏ: dự án, sprint, task, biên bản họp, báo giá, chấm công và KPI.",
+  description: "Open-source Jira alternative for small teams: projects, sprints, tasks, meeting notes, quotes, attendance and KPIs.",
   icons: {
     icon: [
       { url: "/dusk-icon.svg", type: "image/svg+xml" },
@@ -23,7 +23,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Cấu hình runtime cho client (Firebase/WS khi self-host) — phải nạp trước app. */}
         <script src="/env-config.js" />

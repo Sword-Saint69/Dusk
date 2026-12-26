@@ -87,7 +87,7 @@ const messages: Modules["ui"] = {
       members: "멤버", invites: "초대", roles: "역할 및 권한",
       workspace: "일반", resources: "자료", labels: "라벨",
       attendance: "근태", shifts: "근무 시간", kpi: "KPI",
-      notifications: "알림", integrations: "연동", webhooks: "웹훅", ai: "AI 및 API 키", audit: "감사 로그", festive: "효과 및 음악", "whats-new": "새로운 기능",
+      notifications: "알림", integrations: "연동", webhooks: "웹훅", ai: "AI 및 API 키", audit: "감사 로그", festive: "효과 및 음악", modules: "Modules & navigation", holidays: "Holidays & workweek", "git-sync": "Git sync", backups: "Backups & retention", appearance: "Appearance & shortcuts", "whats-new": "새로운 기능",
     },
   },
   sidebarExtra: {

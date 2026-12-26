@@ -148,6 +148,11 @@ const messages: Modules["settings"] = {
     webhooks: "Webhook",
     ai: "AI・APIキー",
     audit: "変更履歴",
+    "modules": "Modules & navigation",
+    "holidays": "Holidays & workweek",
+    "git-sync": "GitHub / GitLab sync",
+    "backups": "Backups & data retention",
+    "appearance": "Appearance & shortcuts",
     whatsNew: "新着情報",
   },
 };

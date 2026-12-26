@@ -87,7 +87,7 @@ const messages: Modules["ui"] = {
       members: "メンバー", invites: "招待", roles: "ロールと権限",
       workspace: "基本情報", resources: "リソース", labels: "ラベル",
       attendance: "勤怠", shifts: "シフト", kpi: "KPI",
-      notifications: "通知", integrations: "連携", webhooks: "Webhook", ai: "AI・APIキー", audit: "変更履歴", festive: "エフェクト・音楽", "whats-new": "新着情報",
+      notifications: "通知", integrations: "連携", webhooks: "Webhook", ai: "AI・APIキー", audit: "変更履歴", festive: "エフェクト・音楽", modules: "Modules & navigation", holidays: "Holidays & workweek", "git-sync": "Git sync", backups: "Backups & retention", appearance: "Appearance & shortcuts", "whats-new": "新着情報",
     },
   },
   sidebarExtra: {

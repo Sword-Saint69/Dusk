@@ -484,3 +484,21 @@
 .org-tree > ul > li { padding-top: 0; }
 .org-tree > ul > li::before,
 .org-tree > ul > li::after { display: none; }
+
+/* Appearance preferences: compact density & reduced motion */
+:root[data-density="compact"] {
+  font-size: 14px;
+}
+:root[data-density="compact"] table th,
+:root[data-density="compact"] table td {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

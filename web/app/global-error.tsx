@@ -8,13 +8,13 @@ import { reportError } from "@/lib/telemetry";
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => reportError(error, "react"), [error]);
-  const [lang, setLang] = useState<Lang>("vi");
+  const [lang, setLang] = useState<Lang>("en");
   useEffect(() => {
     try {
-      const stored = parseLang(localStorage.getItem("kairso-lang")) ?? "vi";
+      const stored = parseLang(localStorage.getItem("kairso-lang")) ?? "en";
       loadDict(stored).then(() => setLang(stored), () => setLang("en"));
     } catch {
-      /* no storage: Vietnamese */
+      /* no storage: English */
     }
   }, []);
   const t = getDict(lang).errors;

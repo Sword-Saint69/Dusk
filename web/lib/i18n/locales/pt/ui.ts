@@ -87,7 +87,7 @@ const messages: Modules["ui"] = {
       members: "Membros", invites: "Convites", roles: "Funções e permissões",
       workspace: "Geral", resources: "Recursos", labels: "Etiquetas",
       attendance: "Ponto", shifts: "Turnos", kpi: "KPI",
-      notifications: "Notificações", integrations: "Integrações", webhooks: "Webhooks", ai: "IA e chaves de API", audit: "Log de auditoria", festive: "Efeitos e música", "whats-new": "Novidades",
+      notifications: "Notificações", integrations: "Integrações", webhooks: "Webhooks", ai: "IA e chaves de API", audit: "Log de auditoria", festive: "Efeitos e música", modules: "Modules & navigation", holidays: "Holidays & workweek", "git-sync": "Git sync", backups: "Backups & retention", appearance: "Appearance & shortcuts", "whats-new": "Novidades",
     },
   },
   sidebarExtra: {

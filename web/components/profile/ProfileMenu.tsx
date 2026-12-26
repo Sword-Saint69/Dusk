@@ -8,7 +8,7 @@ import { hueVars, type Hue } from "@/lib/domain/hue";
 import { useInstance } from "@/lib/hooks/instance";
 import { useT } from "@/lib/i18n";
 import { useWorkspace } from "@/lib/workspace/WorkspaceContext";
-import { IconBell, IconBulb, IconChevronRight, IconLock, IconLogout, IconSnowflake, IconUser, IconWallet } from "@/components/icons";
+import { IconBell, IconBulb, IconChevronRight, IconLock, IconLogout, IconSettings, IconSnowflake, IconUser, IconWallet } from "@/components/icons";
 
 export type ProfileTab = "info" | "pay" | "notifications" | "festive" | "whats-new";
 
@@ -71,6 +71,11 @@ export function AccountActions() {
           <IconChevronRight size={13} className="shrink-0 text-ink-faint" />
         </Link>
       )}
+      <Link href="/settings" className={`${ROW} text-ink-2 hover:bg-hover hover:text-ink`}>
+        <IconSettings size={17} className="shrink-0 text-(--blue-vivid)" />
+        <span className="min-w-0 flex-1 truncate">{t.settingsNav.settings}</span>
+        <IconChevronRight size={13} className="shrink-0 text-ink-faint" />
+      </Link>
       <button
         type="button"
         onClick={async () => {

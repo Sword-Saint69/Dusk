@@ -27,7 +27,7 @@ export function parseLang(value?: string | null): Lang | undefined {
   return LANG_CODES.find((l) => l === code);
 }
 
-let current: Lang = "vi";
+let current: Lang = "en";
 
 export const getLang = (): Lang => current;
 export const setCurrentLang = (lang: Lang) => {

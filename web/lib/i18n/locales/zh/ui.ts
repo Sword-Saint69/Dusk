@@ -87,7 +87,7 @@ const messages: Modules["ui"] = {
       members: "成员", invites: "邀请", roles: "角色与权限",
       workspace: "常规", resources: "资源", labels: "标签",
       attendance: "考勤", shifts: "班次", kpi: "KPI",
-      notifications: "通知", integrations: "集成", webhooks: "Webhook", ai: "AI 与 API 密钥", audit: "审计日志", festive: "特效与音乐", "whats-new": "新功能",
+      notifications: "通知", integrations: "集成", webhooks: "Webhook", ai: "AI 与 API 密钥", audit: "审计日志", festive: "特效与音乐", modules: "Modules & navigation", holidays: "Holidays & workweek", "git-sync": "Git sync", backups: "Backups & retention", appearance: "Appearance & shortcuts", "whats-new": "新功能",
     },
   },
   sidebarExtra: {

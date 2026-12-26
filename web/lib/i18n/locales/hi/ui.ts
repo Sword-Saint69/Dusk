@@ -87,7 +87,7 @@ const messages: Modules["ui"] = {
       members: "सदस्य", invites: "न्योते", roles: "रोल और अनुमतियाँ",
       workspace: "सामान्य", resources: "रिसोर्स", labels: "लेबल",
       attendance: "हाज़िरी", shifts: "शिफ़्ट", kpi: "KPI",
-      notifications: "नोटिफ़िकेशन", integrations: "इंटीग्रेशन", webhooks: "वेबहुक", ai: "AI और API key", audit: "गतिविधि लॉग", festive: "इफ़ेक्ट और संगीत", "whats-new": "नया क्या है",
+      notifications: "नोटिफ़िकेशन", integrations: "इंटीग्रेशन", webhooks: "वेबहुक", ai: "AI और API key", audit: "गतिविधि लॉग", festive: "इफ़ेक्ट और संगीत", modules: "Modules & navigation", holidays: "Holidays & workweek", "git-sync": "Git sync", backups: "Backups & retention", appearance: "Appearance & shortcuts", "whats-new": "नया क्या है",
     },
   },
   sidebarExtra: {

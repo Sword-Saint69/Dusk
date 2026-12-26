@@ -86,9 +86,9 @@ export const ui = defineMessages({
       groups: { people: "Con người", workspace: "Workspace", ops: "Vận hành", system: "Hệ thống" },
       items: {
         members: "Thành viên", invites: "Lời mời", roles: "Vai trò & quyền",
-        workspace: "Thông tin chung", resources: "Tài nguyên", labels: "Nhãn",
-        attendance: "Chấm công", shifts: "Ca làm việc", kpi: "KPI",
-        notifications: "Thông báo", integrations: "Tích hợp", webhooks: "Webhook", ai: "AI & API key", audit: "Nhật ký thay đổi", festive: "Hiệu ứng & nhạc", "whats-new": "Có gì mới",
+        workspace: "Thông tin chung", modules: "Mô-đun & điều hướng", resources: "Tài nguyên", labels: "Nhãn",
+        attendance: "Chấm công", shifts: "Ca làm việc", holidays: "Ngày lễ & tuần làm việc", kpi: "KPI",
+        notifications: "Thông báo", integrations: "Tích hợp", "git-sync": "Đồng bộ Git", webhooks: "Webhook", ai: "AI & API key", backups: "Sao lưu & lưu trữ", appearance: "Giao diện & phím tắt", audit: "Nhật ký thay đổi", festive: "Hiệu ứng & nhạc", "whats-new": "Có gì mới",
       },
     },
     sidebarExtra: {
@@ -185,9 +185,9 @@ export const ui = defineMessages({
       groups: { people: "People", workspace: "Workspace", ops: "Operations", system: "System" },
       items: {
         members: "Members", invites: "Invitations", roles: "Roles & permissions",
-        workspace: "General", resources: "Resources", labels: "Labels",
-        attendance: "Attendance", shifts: "Shifts", kpi: "KPI",
-        notifications: "Notifications", integrations: "Integrations", webhooks: "Webhooks", ai: "AI & API keys", audit: "Audit log", festive: "Effects & music", "whats-new": "What's new",
+        workspace: "General", modules: "Modules & navigation", resources: "Resources", labels: "Labels",
+        attendance: "Attendance", shifts: "Shifts", holidays: "Holidays & workweek", kpi: "KPI",
+        notifications: "Notifications", integrations: "Integrations", "git-sync": "Git sync", webhooks: "Webhooks", ai: "AI & API keys", backups: "Backups & retention", appearance: "Appearance & shortcuts", audit: "Audit log", festive: "Effects & music", "whats-new": "What's new",
       },
     },
     sidebarExtra: {

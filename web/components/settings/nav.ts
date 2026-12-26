@@ -7,9 +7,9 @@ type GroupId = keyof ReturnType<typeof tr>["settingsNav"]["groups"];
 /** Only what belongs to the workspace. Anything for one person or one browser is on their profile. */
 const NAV: Array<{ group: GroupId; items: Array<{ slug: Slug; perm?: Permission }> }> = [
   { group: "people", items: [{ slug: "members" }, { slug: "invites" }, { slug: "roles" }] },
-  { group: "workspace", items: [{ slug: "workspace" }, { slug: "resources" }, { slug: "labels" }] },
-  { group: "ops", items: [{ slug: "attendance" }, { slug: "shifts" }, { slug: "kpi", perm: "kpi.settings" }] },
-  { group: "system", items: [{ slug: "integrations" }, { slug: "webhooks" }, { slug: "ai" }, { slug: "audit" }] },
+  { group: "workspace", items: [{ slug: "workspace" }, { slug: "modules" }, { slug: "resources" }, { slug: "labels" }] },
+  { group: "ops", items: [{ slug: "attendance" }, { slug: "shifts" }, { slug: "holidays" }, { slug: "kpi", perm: "kpi.settings" }] },
+  { group: "system", items: [{ slug: "integrations" }, { slug: "git-sync" }, { slug: "webhooks" }, { slug: "ai" }, { slug: "backups" }, { slug: "appearance" }, { slug: "audit" }] },
 ];
 
 /** Settings navigation with labels in the current language. */

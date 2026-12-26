@@ -148,6 +148,11 @@ const messages: Modules["settings"] = {
     webhooks: "웹훅",
     ai: "AI 및 API 키",
     audit: "감사 로그",
+    "modules": "Modules & navigation",
+    "holidays": "Holidays & workweek",
+    "git-sync": "GitHub / GitLab sync",
+    "backups": "Backups & data retention",
+    "appearance": "Appearance & shortcuts",
     whatsNew: "새로운 기능",
   },
 };
