@@ -4,7 +4,7 @@
 # Build from the repo root:  docker buildx build --platform linux/amd64,linux/arm64 -t kairso .
 
 # ---- server (cross-compiled natively on the build platform)
-FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS server
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS server
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
