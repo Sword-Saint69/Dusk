@@ -1,0 +1,146 @@
+name: kairso-prod
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  postgres:
+    logging: *default-logging
+    container_name: kairso-postgres
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-kairso}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      POSTGRES_DB: ${DB_NAME:-kairso}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-kairso}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    logging: *default-logging
+    container_name: kairso-redis
+    image: redis:alpine
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  minio:
+    logging: *default-logging
+    container_name: kairso-minio
+    image: bitnamilegacy/minio:latest
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+      MINIO_DEFAULT_BUCKETS: ${MINIO_BUCKET:-kairso}:download
+      MINIO_API_CORS_ALLOW_ORIGIN: "*"
+    networks:
+      - default
+      - edge
+    volumes:
+      - ./data/minio:/bitnami/minio/data
+
+  migrate:
+    logging: *default-logging
+    image: ${APP_IMAGE:-kairso-server:latest}
+    restart: "no"
+    environment:
+      GOOSE_DRIVER: postgres
+      GOOSE_DBSTRING: host=postgres port=5432 user=${DB_USER:-kairso} password=${DB_PASSWORD} dbname=${DB_NAME:-kairso} sslmode=disable
+    command: ["goose", "-dir", "/app/db/migrations", "-allow-missing", "up"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    logging: *default-logging
+    container_name: kairso-app
+    image: ${APP_IMAGE:-kairso-server:latest}
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-kairso}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-kairso}
+      DB_SSLMODE: disable
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_ACCESS_EXPIRATION: ${JWT_ACCESS_EXPIRATION:-15m}
+      JWT_REFRESH_EXPIRATION: ${JWT_REFRESH_EXPIRATION:-168h}
+      FIREBASE_CREDENTIALS_PATH: /app/firebase-credentials.json
+      # Links in emails point here; emails are off until SMTP_HOST is set.
+      PUBLIC_URL: ${PUBLIC_URL:-https://app.kairso.com}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      APP_TOKEN_SECRET: ${APP_TOKEN_SECRET:?APP_TOKEN_SECRET is required}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
+      MINIO_BUCKET: ${MINIO_BUCKET:-kairso}
+      MINIO_USE_SSL: "false"
+      MINIO_PUBLIC_URL: ${MINIO_PUBLIC_URL:?MINIO_PUBLIC_URL is required}
+      # PDFs use Times New Roman from ./fonts when its .ttf files are there, else Liberation Serif.
+      PDF_FONT_DIR: /app/fonts
+      # Instance admins (comma-separated emails). They also see the instance count below.
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      # This is the project's own server: it receives the daily ping of every Kairso server.
+      TELEMETRY_COLLECTOR: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    volumes:
+      - ./firebase-credentials.json:/app/firebase-credentials.json:ro
+      - ./fonts:/app/fonts:ro
+
+  nginx:
+    logging: *default-logging
+    container_name: kairso-nginx
+    image: nginx:alpine
+    restart: unless-stopped
+    networks:
+      - default
+      - edge
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+
+  cloudflared:
+    logging: *default-logging
+    image: cloudflare/cloudflared:latest
+    container_name: gokairso-cloudflared
+    restart: unless-stopped
+    networks:
+      - edge
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+
+networks:
+  default:
+  edge:
+    external: true
+    name: kairso-edge
